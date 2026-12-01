@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10172b">
+  <meta name="description" content="A little midnight magic to welcome the new year.">
+  <title>Midnight Magic — Happy New Year</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #f8f6ff;
+      --muted: #c2c3d8;
+      --gold: #ffd98a;
+      --pink: #ff91c8;
+      --panel: rgba(21, 27, 54, .72);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 50% 110%, rgba(84, 48, 129, .55), transparent 55%),
+        radial-gradient(ellipse at 15% 15%, rgba(31, 82, 130, .34), transparent 44%),
+        #10172b;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    button { font: inherit; }
+
+    .sky {
+      position: fixed;
+      z-index: 0;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .star {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 0 10px 2px rgba(255,255,255,.55);
+      animation: twinkle var(--duration, 3s) ease-in-out infinite alternate;
+      animation-delay: var(--delay, 0s);
+    }
+
+    @keyframes twinkle {
+      to { opacity: .25; transform: scale(.65); }
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 26px 0;
+    }
+
+    .brand {
+      color: var(--ink);
+      font-size: .9rem;
+      font-weight: 750;
+      letter-spacing: .12em;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+
+    .brand span { color: var(--gold); }
+
+    .music-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 15px;
+      color: var(--ink);
+      border: 1px solid rgba(255,255,255,.22);
+      border-radius: 999px;
+      background: rgba(255,255,255,.06);
+      cursor: pointer;
+      transition: background .2s, transform .2s;
+    }
+
+    .music-button:hover { background: rgba(255,255,255,.12); transform: translateY(-1px); }
+    .music-button:focus-visible, .wish-button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+    main {
+      display: grid;
+      min-height: calc(100svh - 88px);
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 32px;
+      padding: 20px 0 68px;
+    }
+
+    .copy { padding: 30px 0; }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 20px;
+      color: var(--gold);
+      font-size: .78rem;
+      font-weight: 750;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      width: 28px;
+      height: 1px;
+      background: currentColor;
+      content: "";
+    }
+
+    h1 {
+      max-width: 650px;
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(3.4rem, 8.5vw, 7rem);
+      font-weight: 500;
+      letter-spacing: -.065em;
+      line-height: .96;
+    }
+
+    h1 em {
+      color: var(--gold);
+      font-weight: 500;
+    }
+
+    .intro {
+      max-width: 430px;
+      margin: 25px 0 30px;
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.75;
+    }
+
+    .countdown {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 0 0 30px;
+    }
+
+    .time-box {
+      min-width: 82px;
+      padding: 13px 15px 11px;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 14px;
+      background: rgba(255,255,255,.055);
+      text-align: center;
+      backdrop-filter: blur(8px);
+    }
+
+    .time-box strong {
+      display: block;
+      color: var(--ink);
+      font-size: 1.75rem;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+    }
+
+    .time-box span {
+      color: var(--muted);
+      font-size: .65rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .wish-button {
+      display: inline-flex;
+      min-height: 50px;
+      align-items: center;
+      gap: 10px;
+      padding: 0 21px;
+      color: #281d2c;
+      border: 0;
+      border-radius: 999px;
+      background: linear-gradient(110deg, #ffe5a7, #ffb6cd);
+      box-shadow: 0 9px 28px rgba(255, 182, 205, .2);
+      cursor: pointer;
+      font-weight: 750;
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    .wish-button:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(255, 182, 205, .3); }
+
+    .art {
+      position: relative;
+      display: grid;
+      min-height: 510px;
+      place-items: center;
+      isolation: isolate;
+    }
+
+    .moon {
+      position: absolute;
+      top: 8%;
+      right: 12%;
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      background: #fff1c8;
+      box-shadow: 0 0 70px rgba(255, 225, 163, .25);
+    }
+
+    .moon::after {
+      position: absolute;
+      top: -8px;
+      left: 22px;
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      background: #12182d;
+      content: "";
+    }
+
+    .orbit {
+      position: absolute;
+      width: min(94%, 490px);
+      aspect-ratio: 1;
+      border: 1px solid rgba(255,255,255,.13);
+      border-radius: 50%;
+      transform: rotate(-18deg) scaleY(.48);
+    }
+
+    .orbit.two {
+      width: min(82%, 420px);
+      border-color: rgba(255,217,138,.25);
+      transform: rotate(38deg) scaleY(.58);
+    }
+
+    .glass {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      width: min(78%, 355px);
+      aspect-ratio: 1;
+      place-items: center;
+      border: 1px solid rgba(255,255,255,.22);
+      border-radius: 50%;
+      background: radial-gradient(circle at 34% 25%, rgba(255,255,255,.2), rgba(255,255,255,.025) 60%);
+      box-shadow: inset 0 0 55px rgba(255,255,255,.05), 0 22px 100px rgba(0,0,0,.24);
+      backdrop-filter: blur(5px);
+    }
+
+    .year {
+      color: #fff1cf;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(4.5rem, 11vw, 7rem);
+      letter-spacing: -.09em;
+      text-shadow: 0 0 35px rgba(255,217,138,.35);
+    }
+
+    .spark {
+      position: absolute;
+      color: var(--gold);
+      font-size: 1.5rem;
+      animation: float 4s ease-in-out infinite;
+    }
+    .spark.one { top: 20%; left: 9%; }
+    .spark.two { right: 7%; bottom: 23%; color: var(--pink); animation-delay: -1.5s; }
+    .spark.three { bottom: 13%; left: 19%; font-size: 1rem; animation-delay: -2.5s; }
+
+    @keyframes float {
+      50% { transform: translateY(-12px) rotate(12deg); opacity: .65; }
+    }
+
+    .wish-card {
+      position: absolute;
+      z-index: 2;
+      right: 0;
+      bottom: 5%;
+      max-width: 245px;
+      padding: 17px 19px;
+      border: 1px solid rgba(255,255,255,.16);
+      border-radius: 16px;
+      background: var(--panel);
+      box-shadow: 0 15px 50px rgba(0,0,0,.2);
+      backdrop-filter: blur(14px);
+      transform: rotate(3deg);
+    }
+
+    .wish-card small {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--gold);
+      font-size: .65rem;
+      font-weight: 750;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .wish-card p { margin: 0; color: var(--ink); font-family: Georgia, serif; font-size: 1.05rem; line-height: 1.45; }
+
+    footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 18px 0 24px;
+      color: rgba(220,221,238,.65);
+      border-top: 1px solid rgba(255,255,255,.1);
+      font-size: .75rem;
+    }
+
+    .confetti {
+      position: fixed;
+      z-index: 5;
+      top: -14px;
+      width: 8px;
+      height: 12px;
+      border-radius: 2px;
+      pointer-events: none;
+      animation: fall var(--fall-time, 3s) linear forwards;
+    }
+
+    @keyframes fall {
+      to { transform: translate3d(var(--drift), 110vh, 0) rotate(780deg); opacity: .1; }
+    }
+
+    @media (max-width: 760px) {
+      .page { width: min(100% - 32px, 560px); }
+      header { padding: 20px 0; }
+      main { min-height: auto; grid-template-columns: 1fr; gap: 0; padding: 28px 0 45px; }
+      .copy { padding: 10px 0 0; }
+      h1 { font-size: clamp(3.6rem, 16vw, 6rem); }
+      .intro { font-size: .98rem; }
+      .art { min-height: 390px; margin-top: 4px; }
+      .moon { top: 3%; right: 13%; transform: scale(.75); }
+      .wish-card { right: 2%; bottom: 3%; }
+      footer { flex-direction: column; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="sky" id="sky" aria-hidden="true"></div>
+  <div class="page">
+    <header>
+      <a class="brand" href="#" aria-label="Midnight Magic home">✦ <span>Midnight</span> Magic</a>
+      <button class="music-button" id="musicButton" type="button" aria-pressed="false">
+        <span aria-hidden="true">♫</span> <span id="musicLabel">Play a chime</span>
+      </button>
+    </header>
+
+    <main>
+      <section class="copy" aria-labelledby="headline">
+        <p class="eyebrow">A fresh page begins</p>
+        <h1 id="headline">Make a wish.<br>Meet your <em>year.</em></h1>
+        <p class="intro">Here’s to softer mornings, brave new beginnings, and all the little moments that turn into your favorite memories. The countdown to a fresh start is on.</p>
+
+        <div class="countdown" aria-label="Countdown to the next New Year">
+          <div class="time-box"><strong id="days">000</strong><span>Days</span></div>
+          <div class="time-box"><strong id="hours">00</strong><span>Hours</span></div>
+          <div class="time-box"><strong id="minutes">00</strong><span>Minutes</span></div>
+          <div class="time-box"><strong id="seconds">00</strong><span>Seconds</span></div>
+        </div>
+
+        <button class="wish-button" id="wishButton" type="button">
+          <span aria-hidden="true">✧</span> Send a little wish
+        </button>
+      </section>
+
+      <section class="art" aria-label="A glowing New Year celebration">
+        <div class="moon" aria-hidden="true"></div>
+        <div class="orbit" aria-hidden="true"></div>
+        <div class="orbit two" aria-hidden="true"></div>
+        <span class="spark one" aria-hidden="true">✦</span>
+        <span class="spark two" aria-hidden="true">✧</span>
+        <span class="spark three" aria-hidden="true">✦</span>
+        <div class="glass"><span class="year" id="year">2027</span></div>
+        <div class="wish-card" aria-live="polite">
+          <small>A note for the new year</small>
+          <p id="wishText">May your next chapter sparkle in all the right ways.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>Made for midnight moments ✨</span>
+      <span id="timezoneNote">Countdown follows your local time</span>
+    </footer>
+  </div>
+
+  <script>
+    const $ = (selector) => document.querySelector(selector);
+    const sky = $("#sky");
+    const yearLabel = $("#year");
+    const wishText = $("#wishText");
+    const wishes = [
+      "May your next chapter sparkle in all the right ways.",
+      "Wishing you a year full of tiny joys and big possibilities.",
+      "May you find magic in the moments you almost miss.",
+      "Here’s to new adventures and people who feel like home.",
+      "May your hopes grow brighter with every new sunrise."
+    ];
+
+    for (let i = 0; i < 95; i++) {
+      const star = document.createElement("i");
+      star.className = "star";
+      star.style.left = `${Math.random() * 100}%`;
+      star.style.top = `${Math.random() * 100}%`;
+      star.style.setProperty("--duration", `${2 + Math.random() * 4}s`);
+      star.style.setProperty("--delay", `${Math.random() * -5}s`);
+      sky.appendChild(star);
+    }
+
+    function nextNewYear() {
+      const now = new Date();
+      return new Date(now.getFullYear() + 1, 0, 1);
+    }
+
+    function updateCountdown() {
+      const target = nextNewYear();
+      const remaining = Math.max(0, target.getTime() - Date.now());
+      const totalSeconds = Math.floor(remaining / 1000);
+      $("#days").textContent = String(Math.floor(totalSeconds / 86400)).padStart(3, "0");
+      $("#hours").textContent = String(Math.floor((totalSeconds % 86400) / 3600)).padStart(2, "0");
+      $("#minutes").textContent = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, "0");
+      $("#seconds").textContent = String(totalSeconds % 60).padStart(2, "0");
+      yearLabel.textContent = String(target.getFullYear());
+    }
+
+    function celebrate() {
+      const colors = ["#ffd98a", "#ff91c8", "#a9d8ff", "#fff1c8", "#c5a6ff"];
+      for (let i = 0; i < 75; i++) {
+        const piece = document.createElement("i");
+        piece.className = "confetti";
+        piece.style.left = `${Math.random() * 100}vw`;
+        piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+        piece.style.setProperty("--drift", `${(Math.random() - .5) * 260}px`);
+        piece.style.setProperty("--fall-time", `${2 + Math.random() * 2.5}s`);
+        document.body.appendChild(piece);
+        piece.addEventListener("animationend", () => piece.remove(), { once: true });
+      }
+    }
+
+    $("#wishButton").addEventListener("click", () => {
+      const current = wishes.indexOf(wishText.textContent);
+      wishText.textContent = wishes[(current + 1 + Math.floor(Math.random() * (wishes.length - 1))) % wishes.length];
+      celebrate();
+    });
+
+    let audioContext;
+    $("#musicButton").addEventListener("click", async () => {
+      const button = $("#musicButton");
+      const label = $("#musicLabel");
+      if (button.getAttribute("aria-pressed") === "true") {
+        button.setAttribute("aria-pressed", "false");
+        label.textContent = "Play a chime";
+        return;
+      }
+
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContext) {
+        label.textContent = "Chime unavailable";
+        return;
+      }
+
+      audioContext = audioContext || new AudioContext();
+      if (audioContext.state === "suspended") await audioContext.resume();
+      [523.25, 659.25, 783.99].forEach((frequency, index) => {
+        const oscillator = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+        const start = audioContext.currentTime + index * .22;
+        oscillator.type = "sine";
+        oscillator.frequency.value = frequency;
+        gain.gain.setValueAtTime(.0001, start);
+        gain.gain.exponentialRampToValueAtTime(.12, start + .03);
+        gain.gain.exponentialRampToValueAtTime(.0001, start + .65);
+        oscillator.connect(gain);
+        gain.connect(audioContext.destination);
+        oscillator.start(start);
+        oscillator.stop(start + .7);
+      });
+      button.setAttribute("aria-pressed", "true");
+      label.textContent = "Chime played";
+      window.setTimeout(() => {
+        button.setAttribute("aria-pressed", "false");
+        label.textContent = "Play a chime";
+      }, 1200);
+    });
+
+    updateCountdown();
+    window.setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>
